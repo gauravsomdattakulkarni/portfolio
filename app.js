@@ -51,7 +51,7 @@ function renderExperience(rows) {
   if (rows.some(r => !r.role)) throw new Error("Invalid roles");
   const items = rows.map(r => {
     const card = element("article", "", "job");
-    card.append(element("div", [r.start,r.end].filter(Boolean).join(" – "), "job-date"));
+    card.append(element("div", [r.start,r.end || "Present"].filter(Boolean).join(" – "), "job-date"));
     const body = element("div");
     body.append(element("h3", r.role), element("p", [r.company,r.location].filter(Boolean).join(" · "), "company"));
     if (r.summary) body.append(element("p", r.summary));
