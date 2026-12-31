@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /portfolio/apps-script/
+Sitemap: https://gauravsomdattakulkarni.github.io/portfolio/sitemap.xml

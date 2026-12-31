@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#142c3b;background:#fff}form{display:grid;gap:15px;padding:3px;text-align:left}label{display:grid;gap:6px;font-weight:650;font-size:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,textarea{font:inherit;width:100%;min-width:0;padding:12px;border:1px solid #cddfe4;border-radius:8px;background:#f9fcfd;color:#142c3b}textarea{resize:vertical;min-height:110px}button{font:inherit;background:#12688e;color:#fff;border:0;border-radius:9px;padding:13px;font-weight:700;cursor:pointer}button:disabled{opacity:.65;cursor:wait}p{margin:0;font-size:13px;color:#516878}.ok{color:#197854}.error{color:#a62020}.trap{position:absolute;left:-10000px}.consent{display:flex;align-items:start;gap:8px;font-size:13px;font-weight:400}.consent input{width:auto;margin-top:4px}@media(max-width:340px){.row{grid-template-columns:1fr}}
+</style></head>
+<body><form id="form"><div class="row"><label>First name<input name="firstName" required maxlength="80" autocomplete="given-name" placeholder="First name"></label><label>Last name<input name="lastName" required maxlength="80" autocomplete="family-name" placeholder="Last name"></label></div><label>Mobile number<input name="mobile" type="tel" required maxlength="20" autocomplete="tel" placeholder="+91" pattern="\+?[0-9 ()\-]{7,20}"></label><label>Message<textarea name="message" required minlength="3" maxlength="2000" rows="4" placeholder="How can I help?"></textarea></label><label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><label class="consent"><input type="checkbox" required> I consent to my contact details and message being stored to respond to my enquiry.</label><button type="submit">Send message</button><p id="feedback" role="status" aria-live="polite"></p></form>
+<script>
+const form=document.getElementById('form'), button=form.querySelector('button'), feedback=document.getElementById('feedback');
+let id=crypto.randomUUID();
+form.addEventListener('submit',event=>{
+event.preventDefault();if(!form.reportValidity())return;
+const data=Object.fromEntries(new FormData(form));data.id=id;
+button.disabled=true;button.textContent='Sending…';feedback.textContent='';feedback.className='';
+google.script.run.withSuccessHandler(result=>{
+button.disabled=false;button.textContent='Send message';
+if(result&&result.ok){feedback.className='ok';feedback.textContent='Thank you! Your message was saved successfully.';form.reset();id=crypto.randomUUID();}
+else{feedback.className='error';feedback.textContent='Unable to confirm submission. Please try again.';}
+}).withFailureHandler(()=>{
+button.disabled=false;button.textContent='Send message';feedback.className='error';feedback.textContent='Your message could not be saved. Please try again or use email.';
+}).submitContact(data);
+});
+</script>
+</body></html>
