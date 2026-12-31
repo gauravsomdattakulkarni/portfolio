@@ -122,16 +122,6 @@ function initDocuments() {
     }
   }).catch(() => {});
 }
-function initContact() {
-  if (!config.appsScriptUrl) return;
-  try {
-    const url = new URL(config.appsScriptUrl);
-    if (url.origin !== "https://script.google.com" || !url.pathname.endsWith("/exec")) return;
-    const iframe = element("iframe");
-    iframe.src = url.href; iframe.title = "Contact Gaurav Kulkarni"; iframe.loading = "lazy";
-    $("contact-preview").replaceWith(iframe);
-  } catch {}
-}
 const menu = document.querySelector(".menu");
 const nav = $("navigation");
 menu.addEventListener("click", () => { const open = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); });
@@ -140,5 +130,4 @@ document.querySelector(".portrait img").addEventListener("error", e => e.current
 $("year").textContent = new Date().getFullYear();
 refreshData();
 setInterval(() => {if (!document.hidden) refreshData();}, 120000);
-initContact();
 initDocuments();

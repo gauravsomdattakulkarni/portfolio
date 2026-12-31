@@ -10,20 +10,20 @@ Fully responsive, light-theme static portfolio designed for GitHub Pages. No bui
 
 Use semicolons to separate responsibilities and commas to separate technologies. Optional project and credential links should be HTTPS links. For public portfolio sheets, change link permissions to **Anyone with the link — Viewer**, not Editor, so only you can edit. Contact responses must remain **Restricted**.
 
-## Activate live contact form and automatic PDF links
+## Live contact form
 
-1. Sign into Google with the owner account. Open the contact responses spreadsheet you created for this site. Change its sharing to Restricted before collecting personal information. Do not publish this sheet to the web.
-2. Open Extensions > Apps Script. Replace Code.gs with the contents of apps-script/Code.gs. Create an HTML file named Contact and copy apps-script/Contact.html into it.
-3. Save the files, select setup_ in the editor and click Run. Authorize Google Sheets and Drive access for this project. It records the private contact-sheet ID only in Script Properties. If setup_ is not available in the function selector, temporarily rename it setupOwner, run it, then rename it back to setup_ before deployment.
-4. Deploy > New deployment > Web app. Execute as Me, Who has access: Anyone. Deploy and copy the URL ending in /exec. Never publish credentials or access tokens.
-5. In config.js, set appsScriptUrl to that URL. Commit the change to main in GitHub. The embedded form confirms Google Sheets success; test a submission with fictitious details and verify the row appears.
-6. Upload the latest PDFs in the Google Drive folder with these exact case-sensitive filenames:
-   - GauravSomdattaKulkarni_Resume.pdf
-   - GauravSomdattaKulkarni_CoverLetter.pdf
-   Make these two PDFs accessible to Anyone with the link as Viewer (review the documents for private information before sharing). Replace the files using Manage versions or upload a newer PDF with the same filename. The website locates the latest updated matching PDF when loaded. Until configured, buttons open the shared folder.
-7. For future Apps Script code edits, deploy a new version of the existing deployment.
+The public portfolio embeds the Google Form at https://docs.google.com/forms/d/e/1FAIpQLSfnLH8vCmYAe7qcLpjrZCjgRJqGieqdR1TkGNYBlAOlgvsZ0g/viewform. Responses are written directly into the owner's **private** contact spreadsheet, in the **Form responses 1** tab. The form requires first name, last name, mobile number and message. Mobile is validated (7–15 digits, optional +), email is not collected, and the results summary is disabled.
 
-The site deliberately does not claim successful contact delivery until the server confirms. The public form includes client/server validation, a honeypot, duplicate prevention and basic per-mobile throttling. Consider stronger spam controls if traffic grows.
+The form was published and tested successfully using a sample enquiry. Visitors can open the direct form link if their browser blocks embedded content.
+
+## Latest résumé and cover letter
+
+Upload these exact filenames into the designated shared Google Drive folder:
+
+- GauravSomdattaKulkarni_Resume.pdf
+- GauravSomdattaKulkarni_CoverLetter.pdf
+
+Review documents for private information and share the intended PDFs only as Viewer. The website currently links to the Drive folder. Automatic individual PDF discovery requires the optional Apps Script document endpoint. The backend source is in apps-script/Code.gs; if deploying it, review and authorize the Google permissions yourself, then add the /exec URL to config.js. The contact form does not depend on that script.
 
 ## Verify locally
 
